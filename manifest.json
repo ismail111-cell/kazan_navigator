@@ -1,0 +1,20 @@
+{
+  "name": "Казань Навигатор",
+  "short_name": "Казань Навигатор",
+  "description": "Карта Казани, все мечети с трекером посещений, маршруты всех видов, Кибла и вело-трекер",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

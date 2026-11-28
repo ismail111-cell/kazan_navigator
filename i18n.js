@@ -1,11 +1,19 @@
+// ==================== ЛОКАЛИЗАЦИЯ (RU / TT / EN / AR) ====================
+window.KN = window.KN || {};
+
 const LANG = {
     ru: {
         app_title: "Казань Навигатор",
-        app_sub: "Карта Казани, маршруты, мечети и вело-трекер",
-        btn_enter_map: "🗺️ Открыть карту",
-        btn_enter_mosques: "🕌 Мечети Казани",
-        btn_my_stats: "📊 Моя статистика",
-        btn_settings: "⚙️ Настройки",
+        app_sub: "Карта Казани, маршруты, мечети, рельеф и вело-трекер",
+        btn_enter_map: "Открыть карту",
+        btn_enter_mosques: "Мечети Казани",
+        btn_go: "Поехали",
+
+        dock_map: "Карта",
+        dock_mosques: "Мечети",
+        dock_route: "Маршрут",
+        dock_tracker: "Трекер",
+        menu_title: "Меню",
 
         speed: "Скорость",
         distance: "Дистанция",
@@ -17,43 +25,28 @@ const LANG = {
         min: "мин",
         cal: "ккал",
 
-        search_map_placeholder: "Поиск: улица, остановка, здание, мечеть...",
-        search_mosque_placeholder: "Название мечети или адрес...",
+        search_map_placeholder: "Улица, дом, остановка, мечеть...",
+        search_mosque_placeholder: "Название мечети, улица, заметка...",
 
-        menu_title: "Меню",
         history: "Статистика",
         settings: "Настройки",
-        exit_splash: "Выйти на стартовый",
+        exit_splash: "Стартовый экран",
 
-        profile: "Мой профиль",
-        map: "Карта и отображение",
-        interface: "Интерфейс и темы",
-        sound: "Звук и голос",
-        training: "Тренировки и мотивация",
-        weather: "Погода и окружение",
-        history_tab: "История и данные",
+        profile: "Профиль",
+        map: "Карта и слои",
+        interface: "Интерфейс и тема",
+        sound: "Звук и навигатор",
+        training: "Цели и рекорды",
+        weather: "Погода и ветер",
+        history_tab: "История и GPX",
         achievements: "Достижения",
-        integrations: "Интеграции и бэкап",
-        routing: "Маршрутизация",
-        poi_tab: "Мои точки (POI)",
-        forecast: "Прогноз на 5 дней",
-        forecast_desc: "Почасовой прогноз, восход и закат",
-        system: "Система и безопасность",
+        integrations: "Бэкап и экспорт",
+        routing: "Маршрут",
+        poi_tab: "Мои места (POI)",
+        system: "Система и SOS",
 
-        name: "Имя",
-        weight: "Вес (кг)",
-        height: "Рост (см)",
-        theme: "Тема",
-        language: "Язык",
-        line_color: "Цвет маршрута",
         ride_summary: "Итоги поездки",
-        start: "Старт",
-        pause: "Пауза",
-        stop: "Стоп",
-        save: "Сохранить",
-        draw: "Рисовать",
-
-        elevation: "Высоты",
+        elevation: "Профиль высот",
         ascent: "Подъём",
         descent: "Спуск",
         flat: "Ровно",
@@ -74,8 +67,8 @@ const LANG = {
         visited_progress: "Посещено",
         of: "из",
         found: "Найдено",
-        sort_nearest: "Сортировка: ближайшие ↕",
-        sort_alpha: "Сортировка: А–Я ↕",
+        sort_nearest: "Сортировка: ближайшие",
+        sort_alpha: "Сортировка: А–Я",
 
         district_all: "Все районы",
         district_vakhitovsky: "Вахитовский",
@@ -90,11 +83,16 @@ const LANG = {
 
     tt: {
         app_title: "Казан Навигатор",
-        app_sub: "Казан картасы, маршрутлар, мәчетләр һәм вело-трекер",
-        btn_enter_map: "🗺️ Картаны ачу",
-        btn_enter_mosques: "🕌 Казан мәчетләре",
-        btn_my_stats: "📊 Минем статистика",
-        btn_settings: "⚙️ Көйләүләр",
+        app_sub: "Казан картасы, маршрутлар, мәчетләр, рельеф һәм вело-трекер",
+        btn_enter_map: "Картаны ачу",
+        btn_enter_mosques: "Казан мәчетләре",
+        btn_go: "Киттек",
+
+        dock_map: "Карта",
+        dock_mosques: "Мәчетләр",
+        dock_route: "Маршрут",
+        dock_tracker: "Трекер",
+        menu_title: "Меню",
 
         speed: "Тизлек",
         distance: "Ераклык",
@@ -106,43 +104,28 @@ const LANG = {
         min: "мин",
         cal: "ккал",
 
-        search_map_placeholder: "Эзләү: урам, тукталыш, бина, мәчет...",
-        search_mosque_placeholder: "Мәчет исеме яки адрес...",
+        search_map_placeholder: "Урам, йорт, тукталыш, мәчет...",
+        search_mosque_placeholder: "Мәчет исеме, урам, язма...",
 
-        menu_title: "Меню",
         history: "Статистика",
         settings: "Көйләүләр",
-        exit_splash: "Баш экранга чыгу",
+        exit_splash: "Баш экран",
 
-        profile: "Минем профиль",
-        map: "Карта һәм күрсәтү",
-        interface: "Интерфейс һәм темалар",
-        sound: "Тавыш",
-        training: "Күнегүләр һәм максат",
+        profile: "Профиль",
+        map: "Карта һәм катламнар",
+        interface: "Интерфейс һәм тема",
+        sound: "Тавыш һәм навигатор",
+        training: "Максат һәм рекордлар",
         weather: "Һава торышы",
-        history_tab: "Тарих һәм мәгълүмат",
+        history_tab: "Тарих һәм GPX",
         achievements: "Казанышлар",
-        integrations: "Интеграция һәм бэкап",
-        routing: "Маршрутлар",
-        poi_tab: "Минем нокталар (POI)",
-        forecast: "5 көнгә фараз",
-        forecast_desc: "Сәгатьлек фараз, кояш чыгу һәм баю",
-        system: "Система һәм иминлек",
+        integrations: "Бэкап һәм экспорт",
+        routing: "Маршрут",
+        poi_tab: "Минем урыннар (POI)",
+        system: "Система һәм SOS",
 
-        name: "Исем",
-        weight: "Авырлык (кг)",
-        height: "Буй (см)",
-        theme: "Тема",
-        language: "Тел",
-        line_color: "Маршрут төсе",
         ride_summary: "Сәфәр нәтиҗәсе",
-        start: "Старт",
-        pause: "Пауза",
-        stop: "Туктату",
-        save: "Саклау",
-        draw: "Сызу",
-
-        elevation: "Биеклекләр",
+        elevation: "Биеклек профиле",
         ascent: "Менү",
         descent: "Төшү",
         flat: "Тигез",
@@ -163,8 +146,8 @@ const LANG = {
         visited_progress: "Булдым",
         of: "/",
         found: "Табылды",
-        sort_nearest: "Тәртип: иң якын ↕",
-        sort_alpha: "Тәртип: А–Я ↕",
+        sort_nearest: "Тәртип: иң якын",
+        sort_alpha: "Тәртип: А–Я",
 
         district_all: "Барлык районнар",
         district_vakhitovsky: "Вахитов",
@@ -179,11 +162,16 @@ const LANG = {
 
     en: {
         app_title: "Kazan Navigator",
-        app_sub: "Kazan map, routes, mosques & bike tracker",
-        btn_enter_map: "🗺️ Open Map",
-        btn_enter_mosques: "🕌 Kazan Mosques",
-        btn_my_stats: "📊 My Statistics",
-        btn_settings: "⚙️ Settings",
+        app_sub: "Kazan map, routing, mosques, elevation & bike tracker",
+        btn_enter_map: "Open Map",
+        btn_enter_mosques: "Kazan Mosques",
+        btn_go: "Start",
+
+        dock_map: "Map",
+        dock_mosques: "Mosques",
+        dock_route: "Route",
+        dock_tracker: "Tracker",
+        menu_title: "Menu",
 
         speed: "Speed",
         distance: "Distance",
@@ -195,43 +183,28 @@ const LANG = {
         min: "min",
         cal: "kcal",
 
-        search_map_placeholder: "Search: street, bus stop, building, mosque...",
-        search_mosque_placeholder: "Mosque name or address...",
+        search_map_placeholder: "Street, building, bus stop, mosque...",
+        search_mosque_placeholder: "Mosque name, street, note...",
 
-        menu_title: "Menu",
         history: "Statistics",
         settings: "Settings",
-        exit_splash: "Back to Start",
+        exit_splash: "Start screen",
 
-        profile: "My Profile",
-        map: "Map & Display",
-        interface: "Interface & Themes",
-        sound: "Sound & Voice",
-        training: "Training & Goals",
-        weather: "Weather & Environment",
-        history_tab: "History & Data",
+        profile: "Profile",
+        map: "Map & Layers",
+        interface: "Interface & Theme",
+        sound: "Sound & Navigation",
+        training: "Goals & Records",
+        weather: "Weather & Wind",
+        history_tab: "History & GPX",
         achievements: "Achievements",
-        integrations: "Integrations & Backup",
-        routing: "Routing",
+        integrations: "Backup & Export",
+        routing: "Route",
         poi_tab: "My Places (POI)",
-        forecast: "5-Day Forecast",
-        forecast_desc: "Hourly forecast, sunrise & sunset",
-        system: "System & Safety",
+        system: "System & SOS",
 
-        name: "Name",
-        weight: "Weight (kg)",
-        height: "Height (cm)",
-        theme: "Theme",
-        language: "Language",
-        line_color: "Route Color",
         ride_summary: "Ride Summary",
-        start: "Start",
-        pause: "Pause",
-        stop: "Stop",
-        save: "Save",
-        draw: "Draw",
-
-        elevation: "Elevation",
+        elevation: "Elevation Profile",
         ascent: "Ascent",
         descent: "Descent",
         flat: "Flat",
@@ -247,13 +220,13 @@ const LANG = {
         mode_walk: "Walk",
         mode_bike: "Bike",
         mode_transit: "Transit",
-        mode_auto: "Car",
+        mode_auto: "Drive",
 
         visited_progress: "Visited",
         of: "of",
         found: "Found",
-        sort_nearest: "Sort: nearest ↕",
-        sort_alpha: "Sort: A–Z ↕",
+        sort_nearest: "Sort: nearest",
+        sort_alpha: "Sort: A–Z",
 
         district_all: "All districts",
         district_vakhitovsky: "Vakhitovsky",
@@ -268,11 +241,16 @@ const LANG = {
 
     ar: {
         app_title: "دليل قازان",
-        app_sub: "خريطة قازان، المسارات، المساجد وتتبع الدراجة",
-        btn_enter_map: "🗺️ فتح الخريطة",
-        btn_enter_mosques: "🕌 مساجد قازان",
-        btn_my_stats: "📊 إحصائياتي",
-        btn_settings: "⚙️ الإعدادات",
+        app_sub: "خريطة قازان، المسارات، المساجد، التضاريس وتتبع الدراجة",
+        btn_enter_map: "فتح الخريطة",
+        btn_enter_mosques: "مساجد قازان",
+        btn_go: "انطلق",
+
+        dock_map: "الخريطة",
+        dock_mosques: "المساجد",
+        dock_route: "مسار",
+        dock_tracker: "تتبع",
+        menu_title: "القائمة",
 
         speed: "السرعة",
         distance: "المسافة",
@@ -284,43 +262,28 @@ const LANG = {
         min: "دقيقة",
         cal: "سعرة",
 
-        search_map_placeholder: "بحث: شارع، موقف حافلات، مبنى، مسجد...",
-        search_mosque_placeholder: "اسم المسجد أو العنوان...",
+        search_map_placeholder: "شارع، مبنى، موقف حافلات، مسجد...",
+        search_mosque_placeholder: "اسم المسجد، الشارع، ملاحظة...",
 
-        menu_title: "القائمة",
         history: "الإحصائيات",
         settings: "الإعدادات",
-        exit_splash: "العودة للبداية",
+        exit_splash: "شاشة البداية",
 
         profile: "ملفي الشخصي",
-        map: "الخريطة والعرض",
+        map: "الخريطة والطبقات",
         interface: "الواجهة والمظهر",
-        sound: "الصوت والصوتيات",
-        training: "التدريب والأهداف",
-        weather: "الطقس والبيئة",
-        history_tab: "السجل والبيانات",
+        sound: "الصوت والملاحة",
+        training: "الأهداف والأرقام",
+        weather: "الطقس والرياح",
+        history_tab: "السجل و GPX",
         achievements: "الإنجازات",
-        integrations: "التكامل والنسخ الاحتياطي",
-        routing: "التوجيه والمسارات",
-        poi_tab: "نقاطي (POI)",
-        forecast: "توقعات 5 أيام",
-        forecast_desc: "توقعات كل ساعة، شروق الشمس وغروبها",
-        system: "النظام والأمان",
+        integrations: "النسخ الاحتياطي",
+        routing: "المسار",
+        poi_tab: "أماكني (POI)",
+        system: "النظام و SOS",
 
-        name: "الاسم",
-        weight: "الوزن (كجم)",
-        height: "الطول (سم)",
-        theme: "المظهر",
-        language: "اللغة",
-        line_color: "لون المسار",
         ride_summary: "ملخص الرحلة",
-        start: "ابدأ",
-        pause: "إيقاف مؤقت",
-        stop: "توقف",
-        save: "حفظ",
-        draw: "رسم",
-
-        elevation: "الارتفاعات",
+        elevation: "ملف الارتفاعات",
         ascent: "صعود",
         descent: "هبوط",
         flat: "مستوٍ",
@@ -333,7 +296,7 @@ const LANG = {
         filter_favorites: "المفضلة",
         filter_custom: "مضافاتي",
 
-        mode_walk: "مشياً",
+        mode_walk: "مشي",
         mode_bike: "دراجة",
         mode_transit: "مواصلات",
         mode_auto: "سيارة",
@@ -341,8 +304,8 @@ const LANG = {
         visited_progress: "تمت زيارة",
         of: "من",
         found: "تم العثور على",
-        sort_nearest: "الترتيب: الأقرب ↕",
-        sort_alpha: "الترتيب: أبجدي ↕",
+        sort_nearest: "الترتيب: الأقرب",
+        sort_alpha: "الترتيب: أبجدي",
 
         district_all: "كل المناطق",
         district_vakhitovsky: "فاخيتوفسكي",
@@ -366,17 +329,25 @@ function getDistrictLabel(districtId) {
     return t('district_' + districtId);
 }
 
-function applyLanguage() {
+function applyLanguage(langCode) {
+    if (langCode && LANG[langCode]) currentLang = langCode;
     document.documentElement.lang = currentLang;
     document.body.classList.toggle('rtl', currentLang === 'ar');
 
     document.querySelectorAll('[data-lang]').forEach((el) => {
-        const key = el.dataset.lang;
+        const key = el.getAttribute('data-lang');
         if (key) el.textContent = t(key);
     });
 
     document.querySelectorAll('[data-lang-placeholder]').forEach((el) => {
-        const key = el.dataset.langPlaceholder;
+        const key = el.getAttribute('data-lang-placeholder');
         if (key) el.placeholder = t(key);
     });
 }
+
+KN.I18n = {
+    t,
+    getDistrictLabel,
+    apply: applyLanguage,
+    getLang: () => currentLang
+};

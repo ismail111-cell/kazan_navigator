@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Казань Навигатор">
+    <title>Казань Навигатор</title>
+
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
+    <link rel="apple-touch-icon" href="./icon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3.0">
+
+    <!-- Яндекс.Карты 2.1 -->
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=49779049-bf30-4cf1-b80f-a5bb5ddff0ff&lang=ru_RU"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js" defer></script>
+</head>
+<body>
+
+    <!-- ================= СТАРТОВЫЙ ЭКРАН ================= -->
+    <div id="splash-screen">
+        <div class="splash-content glass">
+            <div class="splash-logo">
+                <img src="./icon.svg" alt="Казань Навигатор" width="84" height="84">
+            </div>
+            <h1 data-lang="app_title">Казань Навигатор</h1>
+            <p class="splash-sub" data-lang="app_sub">Карта Казани, маршруты, мечети и вело-трекер</p>
+            <div class="splash-menu">
+                <button class="main-btn neon-green" onclick="enterApp()" data-lang="btn_enter_map">🗺️ Открыть карту</button>
+                <button class="secondary-btn mosque-accent-btn" onclick="enterAppWithMosques()" data-lang="btn_enter_mosques">🕌 Мечети Казани</button>
+                <button class="secondary-btn" onclick="openStatsFromSplash()" data-lang="btn_my_stats">📊 Моя статистика</button>
+                <button class="secondary-btn" onclick="openSettingsFromSplash()" data-lang="btn_settings">⚙️ Настройки</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ОСНОВНОЕ ПРИЛОЖЕНИЕ ================= -->
+    <div id="app-container" style="display:none;">
+        <div id="map"></div>
+
+        <!-- ВЕРХНИЙ HUD: Телеметрия + Поиск + Погода/Улица -->
+        <div id="top-hud">
+            <div id="top-panel">
+                <div class="stat-block">
+                    <span class="label" data-lang="speed">Скорость</span>
+                    <span id="speed-display" class="stat-val">0.0</span>
+                    <span class="unit" data-lang="kmh">км/ч</span>
+                </div>
+                <div class="stat-block">
+                    <span class="label" data-lang="distance">Дистанция</span>
+                    <span id="distance-display" class="stat-val">0.00</span>
+                    <span class="unit" data-lang="km">км</span>
+                </div>
+                <div class="stat-block">
+                    <span class="label" data-lang="time">Время</span>
+                    <span id="time-display" class="stat-val">00:00</span>
+                </div>
+                <div class="stat-block total-odo">
+                    <span class="label" data-lang="total_km">Всего км</span>
+                    <span id="odo-display" class="stat-val">0</span>
+                </div>
+                <button id="btn-toggle-telemetry" class="mini-icon-btn" onclick="toggleTelemetryCompact()" title="Свернуть/развернуть табло">▾</button>
+            </div>
+
+            <!-- Строка поиска по карте Казани (здания, остановки, улицы, мечети) -->
+            <div id="map-search-bar">
+                <span class="search-icon">🔍</span>
+                <input
+                    type="text"
+                    id="map-search-input"
+                    placeholder="Поиск: улица, остановка, здание, мечеть..."
+                    data-lang-placeholder="search_map_placeholder"
+                    autocomplete="off"
+                >
+                <button id="map-search-clear" class="search-clear-btn hidden" onclick="clearMapSearch()" title="Очистить">✖</button>
+                <div id="map-search-results" class="search-dropdown hidden"></div>
+            </div>
+
+            <!-- Инфо-строка: улица + погода -->
+            <div id="info-pills-row">
+                <div id="street-name" class="info-pill">📍 Казань</div>
+                <button id="weather-panel" class="info-pill" onclick="updateWeather()" title="Обновить погоду">
+                    <span id="weather-icon">☀️</span>
+                    <span id="weather-temp">--°C</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ ВЕРТИКАЛЬНАЯ ПАНЕЛЬ ИНСТРУМЕНТОВ -->
+        <div id="map-tools-right">
+            <button id="menu-btn" class="tool-btn" onclick="toggleSidebar()" title="Меню">☰</button>
+            <button id="btn-mosques-toggle" class="tool-btn tool-mosque" onclick="toggleMosquesMode()" title="Мечети Казани">🕌</button>
+            <button id="btn-routing-toggle" class="tool-btn" onclick="openRouting()" title="Маршруты">🧭</button>
+            <button id="btn-qibla-toggle" class="tool-btn" onclick="toggleQiblaMode()" title="Направление Киблы">🕋</button>
+            <button id="btn-find-me" class="tool-btn" onclick="flyToMe()" title="Моё местоположение">📍</button>
+            <button id="btn-set-start" class="tool-btn" onclick="toggleSetManualStartMode()" title="Указать точку «Я» на карте (для ПК)">📌</button>
+            <button id="elevation-toggle" class="tool-btn" onclick="toggleElevationLayer()" title="Карта высот">
+                <span id="elevation-icon">⛰️</span>
+            </button>
+            <div id="compass-container" class="tool-btn" title="Компас / Север"></div>
+        </div>
+
+        <!-- ЛЕГЕНДА КАРТЫ ВЫСОТ -->
+        <div id="elevation-legend" style="display:none;">
+            <div class="legend-item"><span style="background:#ff5050;"></span> <em data-lang="ascent">Подъём</em></div>
+            <div class="legend-item"><span style="background:#50ff50;"></span> <em data-lang="descent">Спуск</em></div>
+            <div class="legend-item"><span style="background:#6496ff;"></span> <em data-lang="flat">Ровно</em></div>
+        </div>
+
+        <!-- ПАНЕЛЬ НАПРАВЛЕНИЯ КИБЛЫ -->
+        <div id="qibla-hud" class="glass hidden">
+            <div class="qibla-hud-main">
+                <span class="qibla-badge">🕋</span>
+                <div class="qibla-text">
+                    <strong data-lang="qibla_title">Направление Киблы</strong>
+                    <span id="qibla-bearing-info">Азимут: ~197° (ЮЮЗ)</span>
+                </div>
+                <button class="mini-close-btn" onclick="toggleQiblaMode(false)">✖</button>
+            </div>
+            <div id="qibla-live-compass" class="qibla-live hidden">
+                <div id="qibla-arrow-ring">
+                    <div id="qibla-arrow">▲</div>
+                </div>
+                <span id="qibla-status-text">Поворачивай телефон...</span>
+            </div>
+        </div>
+
+        <!-- ТИХОЕ УВЕДОМЛЕНИЕ О БЛИЖАЙШЕЙ МЕЧЕТИ -->
+        <div id="proximity-banner" class="glass hidden">
+            <div class="proximity-text">
+                <span>🕌</span>
+                <div id="proximity-message">Рядом мечеть</div>
+            </div>
+            <div class="proximity-actions">
+                <button id="proximity-mark-btn" class="pill-btn accent-pill">✅ Отметить</button>
+                <button class="mini-close-btn" onclick="dismissProximityBanner()">✖</button>
+            </div>
+        </div>
+
+        <!-- ================= ПАНЕЛЬ МЕЧЕТЕЙ КАЗАНИ (ПО КНОПКЕ) ================= -->
+        <aside id="mosques-panel" class="mosques-panel hidden">
+            <div id="mosques-sheet-handle" class="sheet-handle" onclick="toggleMosquesSheetExpand()">
+                <span></span>
+            </div>
+
+            <div class="mosques-header">
+                <div class="mosques-title-block">
+                    <h2>🕌 <span data-lang="mosques_title">Мечети Казани</span></h2>
+                    <div id="mosques-progress-text" class="mosques-progress-sub">Посещено: 0 из 0 (0%)</div>
+                </div>
+                <div class="mosques-header-actions">
+                    <button id="btn-districts-toggle" class="icon-chip-btn" onclick="toggleDistrictPolygons()" title="Подсветить границы районов">🗺️</button>
+                    <button class="icon-chip-btn accent-chip" onclick="openAddMosqueModal()" title="Добавить мечеть на карту">➕</button>
+                    <button class="icon-chip-btn" onclick="toggleMosquesMode(false)" title="Скрыть мечети">✖</button>
+                </div>
+            </div>
+
+            <!-- Общий прогресс объезда -->
+            <div class="mosques-progress-track">
+                <div id="mosques-progress-bar" class="mosques-progress-fill" style="width:0%"></div>
+            </div>
+
+            <!-- Поиск по мечетям -->
+            <div class="mosques-search-row">
+                <input
+                    type="text"
+                    id="mosque-search-input"
+                    placeholder="Название мечети или адрес..."
+                    data-lang-placeholder="search_mosque_placeholder"
+                    oninput="renderMosquesList()"
+                >
+                <button class="quick-target-btn" onclick="findNearestUnvisitedMosque()" title="Ближайшая непосещённая">🎯</button>
+            </div>
+
+            <!-- Фильтр по статусу -->
+            <div id="mosque-status-tabs" class="chip-row">
+                <button class="chip active" data-status="all" onclick="setMosqueStatusFilter('all')" data-lang="filter_all">Все</button>
+                <button class="chip" data-status="unvisited" onclick="setMosqueStatusFilter('unvisited')" data-lang="filter_unvisited">Не был</button>
+                <button class="chip" data-status="visited" onclick="setMosqueStatusFilter('visited')" data-lang="filter_visited">Был</button>
+                <button class="chip" data-status="favorites" onclick="setMosqueStatusFilter('favorites')" data-lang="filter_favorites">Избранные</button>
+                <button class="chip" data-status="custom" onclick="setMosqueStatusFilter('custom')" data-lang="filter_custom">Мои</button>
+            </div>
+
+            <!-- Фильтр по районам Казани + Пригород -->
+            <div id="district-chips" class="chip-row scrollable-chips"></div>
+
+            <!-- Сортировка и счётчик -->
+            <div class="mosques-toolbar">
+                <span id="mosques-shown-count">Найдено: 0</span>
+                <button id="btn-mosque-sort" class="link-btn" onclick="toggleMosqueSort()">Сортировка: ближайшие ↕</button>
+            </div>
+
+            <!-- Список мечетей -->
+            <div id="mosques-list" class="mosques-list"></div>
+        </aside>
+
+        <!-- ================= ПАНЕЛЬ МАРШРУТИЗАЦИИ (4 ВИДА) ================= -->
+        <div id="routing-panel" class="glass" style="display:none;">
+            <div class="routing-header-row">
+                <strong data-lang="routing">Маршрутизация</strong>
+                <button id="btn-close-routing" class="mini-close-btn" onclick="closeRouting()">✖</button>
+            </div>
+
+            <!-- Переключатель вида транспорта -->
+            <div id="routing-modes" class="routing-modes">
+                <button class="mode-btn active" data-mode="pedestrian" onclick="setRoutingMode('pedestrian')" title="Пешком">🚶 <span data-lang="mode_walk">Пешком</span></button>
+                <button class="mode-btn" data-mode="bicycle" onclick="setRoutingMode('bicycle')" title="Велосипед">🚴 <span data-lang="mode_bike">Вело</span></button>
+                <button class="mode-btn" data-mode="masstransit" onclick="setRoutingMode('masstransit')" title="Общественный транспорт">🚌 <span data-lang="mode_transit">Транспорт</span></button>
+                <button class="mode-btn" data-mode="auto" onclick="setRoutingMode('auto')" title="Автомобиль">🚗 <span data-lang="mode_auto">Авто</span></button>
+            </div>
+
+            <!-- Информация по точкам и расстоянию -->
+            <div id="routing-info">
+                <span id="routing-points-count">Точек: 0</span>
+                <span id="routing-distance">Дистанция: -- км</span>
+                <span id="routing-time">Время: -- мин</span>
+            </div>
+
+            <!-- Детали маршрута (номера автобусов/метро, остановки) -->
+            <div id="routing-details" class="routing-details hidden"></div>
+
+            <div id="routing-controls">
+                <button id="btn-route-from-me" onclick="addMyLocationToRouting()">📍 От меня</button>
+                <button id="btn-build-route" onclick="buildRouteFromRouting()">▶ Построить</button>
+                <button id="btn-clear-routing" onclick="clearRouting()">🗑️</button>
+                <button id="btn-save-routing" onclick="saveRoutingRoute()">💾</button>
+            </div>
+        </div>
+
+        <!-- ================= НИЖНЯЯ ПАНЕЛЬ УПРАВЛЕНИЯ ТРЕКЕРОМ ================= -->
+        <div id="bottom-controls">
+            <button id="btn-start" class="ctrl-btn neon-green" onclick="startRecording()" title="Старт записи">▶</button>
+            <button id="btn-pause" class="ctrl-btn yellow" onclick="togglePause()" style="display:none;" title="Пауза">⏸</button>
+            <button id="btn-stop" class="ctrl-btn red" onclick="stopRecording()" style="display:none;" title="Стоп">⏹</button>
+            <button id="btn-manual" class="ctrl-btn secondary-btn" onclick="enableManualDraw()" title="Нарисовать трек вручную">✏️</button>
+            <button id="btn-undo" class="ctrl-btn secondary-btn" onclick="undoLastPoint()" style="display:none;" title="Отменить точку">↩️</button>
+            <button id="btn-clear" class="ctrl-btn secondary-btn" onclick="clearManualRoute()" style="display:none;" title="Очистить">🗑️</button>
+            <button id="btn-save" class="ctrl-btn secondary-btn" onclick="saveRoute()" style="display:none;" title="Сохранить">💾</button>
+        </div>
+
+        <!-- SOS КНОПКА (управляется из настроек) -->
+        <button id="sos-btn" class="sos-btn" onclick="triggerSOS()" style="display:none;" title="SOS">🆘</button>
+
+        <!-- КНОПКА TELEGRAM WEB APP -->
+        <div id="telegram-share" style="display:none;">
+            <button onclick="shareToTelegram()">📤 Telegram</button>
+        </div>
+
+        <!-- СКРЫТЫЕ ИНПУТЫ (без дублей) -->
+        <input type="file" id="gpx-import-input" accept=".gpx" style="display:none;" onchange="handleGPXImport(event)">
+        <input type="file" id="json-import-input" accept=".json" style="display:none;" onchange="importBackup(event)">
+    </div>
+
+    <!-- ================= БОКОВАЯ ПАНЕЛЬ (МЕНЮ) ================= -->
+    <div id="main-sidebar" class="sidebar hidden">
+        <div class="sidebar-header">
+            <h2 data-lang="menu_title">Меню</h2>
+            <button class="close-btn" onclick="toggleSidebar()">✖</button>
+        </div>
+        <div class="sidebar-menu">
+            <button class="menu-item" onclick="toggleSidebar(); toggleMosquesMode(true);">🕌 <span data-lang="mosques_title">Мечети Казани</span></button>
+            <button class="menu-item" onclick="toggleSidebar(); openRouting();">🧭 <span data-lang="routing">Маршрутизация</span></button>
+            <button class="menu-item" onclick="toggleSidebar(); toggleQiblaMode();">🕋 <span data-lang="qibla_title">Направление Киблы</span></button>
+            <button class="menu-item" onclick="openStatsFromSidebar()">📊 <span data-lang="history">Моя статистика</span></button>
+            <button class="menu-item" onclick="openSettings()">⚙️ <span data-lang="settings">Настройки</span></button>
+            <button class="menu-item red-text" onclick="exitToSplash()">🚪 <span data-lang="exit_splash">Выйти на стартовый</span></button>
+        </div>
+    </div>
+
+    <!-- ================= БОКОВАЯ ПАНЕЛЬ (НАСТРОЙКИ) ================= -->
+    <div id="settings-sidebar" class="sidebar hidden">
+        <div class="sidebar-header">
+            <button class="back-btn" onclick="closeSettings()">◀</button>
+            <h2 data-lang="settings">Настройки</h2>
+            <button class="close-btn" onclick="closeSettings()">✖</button>
+        </div>
+        <div id="settings-menu-list" class="sidebar-menu">
+            <button class="menu-item" onclick="openSettingsTab('profile')">👤 <span data-lang="profile">Мой профиль</span></button>
+            <button class="menu-item" onclick="openSettingsTab('map')">🗺️ <span data-lang="map">Карта и отображение</span></button>
+            <button class="menu-item" onclick="openSettingsTab('interface')">🎨 <span data-lang="interface">Интерфейс и темы</span></button>
+            <button class="menu-item" onclick="openSettingsTab('sound')">🔊 <span data-lang="sound">Звук и голос</span></button>
+            <button class="menu-item" onclick="openSettingsTab('training')">🎯 <span data-lang="training">Тренировки и мотивация</span></button>
+            <button class="menu-item" onclick="openSettingsTab('weather')">🌦️ <span data-lang="weather">Погода и окружение</span></button>
+            <button class="menu-item" onclick="openSettingsTab('history')">📂 <span data-lang="history_tab">История и данные</span></button>
+            <button class="menu-item" onclick="openSettingsTab('achievements')">🏆 <span data-lang="achievements">Достижения</span></button>
+            <button class="menu-item" onclick="openSettingsTab('integrations')">🔗 <span data-lang="integrations">Интеграции и бэкап</span></button>
+            <button class="menu-item" onclick="openSettingsTab('routing')">🧭 <span data-lang="routing">Маршрутизация</span></button>
+            <button class="menu-item" onclick="openSettingsTab('poi')">📍 <span data-lang="poi_tab">Мои точки (POI)</span></button>
+            <button class="menu-item" onclick="openSettingsTab('forecast')">🌤️ <span data-lang="forecast">Прогноз погоды</span></button>
+            <button class="menu-item" onclick="openSettingsTab('system')">⚙️ <span data-lang="system">Система и безопасность</span></button>
+        </div>
+        <div id="settings-tab-content" class="settings-content hidden"></div>
+    </div>
+
+    <!-- ================= БОКОВАЯ ПАНЕЛЬ (СТАТИСТИКА) ================= -->
+    <div id="stats-sidebar" class="sidebar hidden">
+        <div class="sidebar-header">
+            <button class="back-btn" onclick="closeStats()">◀</button>
+            <h2 data-lang="history">Статистика</h2>
+            <button class="close-btn" onclick="closeStats()">✖</button>
+        </div>
+        <div id="stats-content">
+            <div id="stats-summary" class="stats-cards"></div>
+            <div id="mosques-stats-summary" class="mosques-stats-box"></div>
+            <div id="history-list" class="history-scroll"></div>
+        </div>
+    </div>
+
+    <!-- ================= КАРТОЧКА МЕЧЕТИ (МОДАЛКА) ================= -->
+    <div id="mosque-modal" class="modal hidden">
+        <div class="modal-content glass mosque-card-modal">
+            <div class="modal-top-bar">
+                <span id="mosque-modal-district" class="district-badge">Район</span>
+                <button class="mini-close-btn" onclick="closeMosqueModal()">✖</button>
+            </div>
+            <h2 id="mosque-modal-name">Название мечети</h2>
+            <p id="mosque-modal-address" class="modal-sub">Адрес</p>
+            <p id="mosque-modal-distance" class="modal-dist">Расстояние: --</p>
+
+            <div class="mosque-card-actions">
+                <button id="btn-mosque-route" class="primary-action-btn" onclick="routeToCurrentMosque()">🧭 Маршрут сюда</button>
+                <div class="mosque-toggle-row">
+                    <button id="btn-mosque-visited" class="toggle-action-btn" onclick="toggleCurrentMosqueVisited()">✅ Был здесь</button>
+                    <button id="btn-mosque-favorite" class="toggle-action-btn" onclick="toggleCurrentMosqueFavorite()">⭐ Избранное</button>
+                </div>
+            </div>
+
+            <div id="mosque-visit-date-row" class="form-row hidden">
+                <label for="mosque-visit-date">Дата посещения</label>
+                <input type="date" id="mosque-visit-date" onchange="saveCurrentMosqueVisitDate()">
+            </div>
+
+            <div class="form-row">
+                <label for="mosque-note-input">Личная заметка</label>
+                <textarea id="mosque-note-input" rows="3" placeholder="Например: удобная велопарковка, красивый двор, заехать ещё раз..."></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button class="accent-btn" onclick="saveCurrentMosqueNote()">💾 Сохранить заметку</button>
+                <button id="btn-edit-custom-mosque" class="hidden" onclick="editCurrentCustomMosque()">✏️ Изменить</button>
+                <button id="btn-delete-custom-mosque" class="red-text hidden" onclick="deleteCurrentCustomMosque()">🗑️ Удалить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ДОБАВЛЕНИЕ / РЕДАКТИРОВАНИЕ СВОЕЙ МЕЧЕТИ ================= -->
+    <div id="add-mosque-modal" class="modal hidden">
+        <div class="modal-content glass mosque-card-modal">
+            <div class="modal-top-bar">
+                <h2 id="add-mosque-modal-title">➕ Новая мечеть</h2>
+                <button class="mini-close-btn" onclick="closeAddMosqueModal()">✖</button>
+            </div>
+
+            <div class="form-row">
+                <label>Координаты на карте</label>
+                <div class="coords-picker-row">
+                    <span id="custom-mosque-coords">Не выбрано</span>
+                    <button type="button" class="pill-btn accent-pill" onclick="startPickCustomMosqueOnMap()">📍 Указать на карте</button>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <label for="custom-mosque-name">Название *</label>
+                <input type="text" id="custom-mosque-name" placeholder="Например: Мечеть Ихлас">
+            </div>
+
+            <div class="form-row">
+                <label for="custom-mosque-address">Адрес или ориентир</label>
+                <input type="text" id="custom-mosque-address" placeholder="Улица, дом, посёлок...">
+            </div>
+
+            <div class="form-row">
+                <label for="custom-mosque-district">Район</label>
+                <select id="custom-mosque-district">
+                    <option value="vakhitovsky">Вахитовский</option>
+                    <option value="privolzhsky">Приволжский</option>
+                    <option value="sovetsky">Советский</option>
+                    <option value="novosavinovsky">Ново-Савиновский</option>
+                    <option value="moskovsky">Московский</option>
+                    <option value="kirovsky">Кировский</option>
+                    <option value="aviastroitelny">Авиастроительный</option>
+                    <option value="suburbs">Пригород (Салмачи, Куюки, Дербышки и др.)</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label for="custom-mosque-note">Заметка</label>
+                <textarea id="custom-mosque-note" rows="3" placeholder="Любые заметки..."></textarea>
+            </div>
+
+            <label class="checkbox-row">
+                <input type="checkbox" id="custom-mosque-visited">
+                <span>Уже посещал эту мечеть</span>
+            </label>
+
+            <div class="modal-actions">
+                <button class="accent-btn" onclick="saveCustomMosque()">💾 Сохранить</button>
+                <button onclick="closeAddMosqueModal()">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= МОДАЛЬНОЕ ОКНО ИТОГОВ ПОЕЗДКИ ================= -->
+    <div id="finish-modal" class="modal hidden">
+        <div class="modal-content glass">
+            <h2 data-lang="ride_summary">Итоги поездки</h2>
+            <div id="summary-data"></div>
+            <div id="height-chart-container"><canvas id="height-chart"></canvas></div>
+            <div class="modal-actions">
+                <button onclick="shareScreenshot()">📸 Поделиться</button>
+                <button onclick="closeModal()">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST ================= -->
+    <div id="toast" class="toast hidden">Сообщение</div>
+
+    <!-- ================= МОДУЛИ ПРИЛОЖЕНИЯ ================= -->
+    <script src="i18n.js?v=3.0"></script>
+    <script src="mosques_data.js?v=3.0"></script>
+    <script src="routing_module.js?v=3.0"></script>
+    <script src="mosques_module.js?v=3.0"></script>
+    <script src="app_main.js?v=3.0"></script>
+</body>
+</html>

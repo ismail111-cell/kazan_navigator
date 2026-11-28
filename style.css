@@ -1,0 +1,1675 @@
+/* ==================== ПЕРЕМЕННЫЕ И ТЕМЫ ==================== */
+:root {
+    --bg-app: #0f172a;
+    --bg-glass: rgba(15, 23, 42, 0.78);
+    --bg-glass-strong: rgba(15, 23, 42, 0.92);
+    --bg-surface: rgba(255, 255, 255, 0.07);
+    --bg-surface-hover: rgba(255, 255, 255, 0.13);
+    --text-color: #f8fafc;
+    --text-muted: rgba(248, 250, 252, 0.65);
+    --accent-grad: linear-gradient(135deg, #00f5a0, #00d9f5);
+    --accent-solid: #00e6b8;
+    --accent-gold: #fbbf24;
+    --accent-purple: #a855f7;
+    --danger: #ef4444;
+    --shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.11);
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --btn-primary-size: 60px;
+    --btn-secondary-size: 44px;
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+}
+
+body.light-theme {
+    --bg-app: #eef2f6;
+    --bg-glass: rgba(255, 255, 255, 0.84);
+    --bg-glass-strong: rgba(255, 255, 255, 0.95);
+    --bg-surface: rgba(15, 23, 42, 0.05);
+    --bg-surface-hover: rgba(15, 23, 42, 0.1);
+    --text-color: #0f172a;
+    --text-muted: rgba(15, 23, 42, 0.62);
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    --glass-border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+/* ==================== БАЗОВЫЙ СБРОС ==================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg-app);
+    color: var(--text-color);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+body.rtl {
+    direction: rtl;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Тонкие скроллбары */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35);
+    border-radius: 99px;
+}
+
+/* ==================== СТЕКЛЯННЫЙ ЭФФЕКТ ==================== */
+.glass {
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: var(--radius-lg);
+    border: var(--glass-border);
+    box-shadow: var(--shadow);
+}
+
+/* ==================== СТАРТОВЫЙ ЭКРАН ==================== */
+#splash-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+}
+
+body.light-theme #splash-screen {
+    background: radial-gradient(circle at top, #e2e8f0 0%, #cbd5e1 75%);
+}
+
+.splash-content {
+    padding: 36px 24px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+}
+
+.splash-logo {
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: center;
+    animation: floatLogo 3s ease-in-out infinite;
+}
+
+.splash-logo img {
+    border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(0, 245, 160, 0.2);
+}
+
+.splash-content h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    margin-bottom: 6px;
+}
+
+.splash-sub {
+    color: var(--text-muted);
+    margin-bottom: 26px;
+    font-size: 14px;
+}
+
+.splash-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.splash-menu button {
+    width: 100%;
+    padding: 15px 16px;
+    border-radius: 18px;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.12s ease, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
+}
+
+.splash-menu button:active {
+    transform: scale(0.97);
+}
+
+.splash-menu .main-btn {
+    background: var(--accent-grad);
+    color: #0f172a;
+    box-shadow: 0 6px 25px rgba(0, 245, 160, 0.28);
+}
+
+.splash-menu .secondary-btn {
+    background: var(--bg-surface);
+    color: var(--text-color);
+    border: var(--glass-border);
+}
+
+.splash-menu .mosque-accent-btn {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.22));
+    border: 1px solid rgba(0, 245, 160, 0.35);
+}
+
+@keyframes floatLogo {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* ==================== КАРТА И ПРАВИЛЬНАЯ ТЁМНАЯ ТЕМА ==================== */
+#app-container {
+    width: 100%;
+    height: 100dvh;
+    position: relative;
+    overflow: hidden;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+/* Инвертируем ТОЛЬКО подложку схемы в тёмной теме — метки, полигоны и маршруты сохраняют чистые цвета */
+body.dark-map-tiles #map [class*="ground-pane"] {
+    filter: invert(0.92) hue-rotate(180deg) brightness(0.94) contrast(0.94);
+}
+
+body.dark-map-tiles #map [class*="copyrights-pane"] {
+    filter: invert(0.85);
+    opacity: 0.65;
+}
+
+/* Стилизация встроенных балунов Яндекс.Карт */
+#map [class*="balloon__layout"] {
+    border-radius: 16px !important;
+    overflow: hidden;
+}
+
+/* ==================== ВЕРХНИЙ HUD ==================== */
+#top-hud {
+    position: absolute;
+    top: calc(10px + var(--safe-top));
+    left: 12px;
+    right: 68px; /* место под правую панель инструментов */
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+    transition: left 0.3s ease;
+}
+
+#top-hud > * {
+    pointer-events: auto;
+}
+
+/* Табло телеметрии */
+#top-panel {
+    position: relative;
+    padding: 10px 36px 10px 10px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: var(--bg-glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 18px;
+    border: var(--glass-border);
+    box-shadow: var(--shadow);
+    transition: padding 0.2s ease;
+}
+
+#top-panel.compact {
+    padding: 6px 34px 6px 12px;
+}
+
+#top-panel.compact .label,
+#top-panel.compact .unit {
+    display: none;
+}
+
+#top-panel.compact .stat-val {
+    font-size: 15px !important;
+}
+
+.stat-block {
+    text-align: center;
+    min-width: 48px;
+}
+
+.stat-block .label {
+    font-size: 9px;
+    color: var(--text-muted);
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.stat-block .stat-val {
+    font-size: 20px;
+    font-weight: 700;
+    display: block;
+    line-height: 1.15;
+}
+
+/* Настройка размера шрифта табло */
+#top-panel.font-small .stat-val { font-size: 16px; }
+#top-panel.font-medium .stat-val { font-size: 20px; }
+#top-panel.font-large .stat-val { font-size: 25px; }
+
+.stat-block .unit {
+    font-size: 9px;
+    color: var(--text-muted);
+}
+
+.total-odo {
+    border-left: 1px solid rgba(148, 163, 184, 0.25);
+    padding-left: 8px;
+}
+
+.mini-icon-btn {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bg-surface);
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Поиск по карте Казани */
+#map-search-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--bg-glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: var(--glass-border);
+    border-radius: 16px;
+    padding: 0 12px;
+    box-shadow: var(--shadow);
+    height: 42px;
+}
+
+.search-icon {
+    font-size: 15px;
+    margin-right: 8px;
+    opacity: 0.75;
+}
+
+#map-search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 14px;
+    min-width: 0;
+}
+
+#map-search-input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-clear-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 4px 6px;
+}
+
+.search-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    max-height: 280px;
+    overflow-y: auto;
+    background: var(--bg-glass-strong);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    z-index: 40;
+    padding: 6px;
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.search-result-item:hover {
+    background: var(--bg-surface-hover);
+}
+
+.search-result-main {
+    min-width: 0;
+    flex: 1;
+}
+
+.search-result-title {
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-result-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-result-route-btn {
+    border: none;
+    background: var(--bg-surface);
+    color: var(--text-color);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.search-result-route-btn:hover {
+    background: var(--accent-solid);
+    color: #0f172a;
+}
+
+/* Инфо-строка: улица + погода */
+#info-pills-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.info-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: var(--glass-border);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    color: var(--text-color);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#street-name {
+    max-width: 220px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#weather-panel {
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+#weather-panel:active {
+    transform: scale(0.96);
+}
+
+/* ==================== ПРАВАЯ ПАНЕЛЬ ИНСТРУМЕНТОВ ==================== */
+#map-tools-right {
+    position: absolute;
+    top: calc(10px + var(--safe-top));
+    right: 12px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+}
+
+.tool-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: var(--glass-border);
+    background: var(--bg-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: var(--text-color);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.12s ease, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.tool-btn:hover {
+    background: var(--bg-glass-strong);
+}
+
+.tool-btn:active {
+    transform: scale(0.92);
+}
+
+.tool-btn.active {
+    background: var(--accent-grad);
+    color: #0f172a;
+    border-color: transparent;
+    box-shadow: 0 0 20px rgba(0, 245, 160, 0.4);
+}
+
+.tool-btn.tool-mosque {
+    border-color: rgba(0, 245, 160, 0.35);
+}
+
+#compass-container svg {
+    width: 26px;
+    height: 26px;
+}
+
+/* ==================== ЛЕГЕНДА ВЫСОТ ==================== */
+#elevation-legend {
+    position: absolute;
+    bottom: calc(102px + var(--safe-bottom));
+    left: 12px;
+    z-index: 16;
+    background: var(--bg-glass);
+    backdrop-filter: blur(14px);
+    padding: 8px 12px;
+    border-radius: 14px;
+    border: var(--glass-border);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 11px;
+}
+
+#elevation-legend .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+#elevation-legend .legend-item em {
+    font-style: normal;
+}
+
+#elevation-legend .legend-item span {
+    display: inline-block;
+    width: 18px;
+    height: 5px;
+    border-radius: 3px;
+}
+
+/* ==================== КИБЛА HUD ==================== */
+#qibla-hud {
+    position: absolute;
+    bottom: calc(102px + var(--safe-bottom));
+    left: 12px;
+    right: 68px;
+    max-width: 340px;
+    z-index: 22;
+    padding: 12px 14px;
+}
+
+.qibla-hud-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qibla-badge {
+    font-size: 24px;
+}
+
+.qibla-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+}
+
+.qibla-text strong {
+    font-size: 13px;
+}
+
+.qibla-text span {
+    color: var(--text-muted);
+}
+
+.qibla-live {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: var(--glass-border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#qibla-arrow-ring {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    flex-shrink: 0;
+}
+
+#qibla-arrow-ring.aligned {
+    border-color: #00f5a0;
+    box-shadow: 0 0 18px rgba(0, 245, 160, 0.55);
+}
+
+#qibla-arrow {
+    font-size: 20px;
+    color: var(--accent-gold);
+    transition: transform 0.12s linear, color 0.2s;
+}
+
+#qibla-arrow-ring.aligned #qibla-arrow {
+    color: #00f5a0;
+}
+
+#qibla-status-text {
+    font-size: 12px;
+    color: var(--text-color);
+}
+
+/* ==================== ТИХИЙ БАННЕР БЛИЖАЙШЕЙ МЕЧЕТИ ==================== */
+#proximity-banner {
+    position: absolute;
+    top: calc(155px + var(--safe-top));
+    left: 12px;
+    right: 68px;
+    max-width: 390px;
+    z-index: 23;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-color: rgba(0, 245, 160, 0.45);
+}
+
+.proximity-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    min-width: 0;
+}
+
+.proximity-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+/* ==================== ПАНЕЛЬ МЕЧЕТЕЙ КАЗАНИ ==================== */
+.mosques-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 52dvh;
+    max-height: 85dvh;
+    z-index: 26;
+    background: var(--bg-glass-strong);
+    backdrop-filter: blur(26px);
+    -webkit-backdrop-filter: blur(26px);
+    border-top: var(--glass-border);
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    padding: 8px 14px calc(12px + var(--safe-bottom));
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), height 0.25s ease;
+}
+
+.mosques-panel.expanded {
+    height: 82dvh;
+}
+
+.mosques-panel.hidden {
+    display: flex !important;
+    transform: translateY(110%);
+    pointer-events: none;
+}
+
+.sheet-handle {
+    width: 100%;
+    padding: 6px 0 10px;
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.sheet-handle span {
+    width: 44px;
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(148, 163, 184, 0.45);
+}
+
+.mosques-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.mosques-title-block h2 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.mosques-progress-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.mosques-header-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.icon-chip-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    border: var(--glass-border);
+    background: var(--bg-surface);
+    color: var(--text-color);
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.15s;
+}
+
+.icon-chip-btn:hover {
+    background: var(--bg-surface-hover);
+}
+
+.icon-chip-btn.active,
+.icon-chip-btn.accent-chip {
+    background: var(--accent-grad);
+    color: #0f172a;
+    border-color: transparent;
+}
+
+.mosques-progress-track {
+    width: 100%;
+    height: 6px;
+    background: var(--bg-surface);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+}
+
+.mosques-progress-fill {
+    height: 100%;
+    background: var(--accent-grad);
+    border-radius: 99px;
+    transition: width 0.35s ease;
+}
+
+.mosques-search-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+
+#mosque-search-input {
+    flex: 1;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: var(--glass-border);
+    background: var(--bg-surface);
+    color: var(--text-color);
+    font-size: 13px;
+    outline: none;
+}
+
+#mosque-search-input:focus {
+    border-color: var(--accent-solid);
+}
+
+.quick-target-btn {
+    width: 40px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 245, 160, 0.35);
+    background: rgba(0, 245, 160, 0.14);
+    color: var(--text-color);
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.quick-target-btn:active {
+    transform: scale(0.94);
+}
+
+/* Фильтры-чипы */
+.chip-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+
+.scrollable-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 99px;
+    border: var(--glass-border);
+    background: var(--bg-surface);
+    color: var(--text-color);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.15s;
+}
+
+.chip:hover {
+    background: var(--bg-surface-hover);
+}
+
+.chip.active {
+    background: var(--accent-grad);
+    color: #0f172a;
+    font-weight: 700;
+    border-color: transparent;
+}
+
+.district-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.mosques-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+
+.link-btn {
+    border: none;
+    background: transparent;
+    color: var(--accent-solid);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Список мечетей */
+.mosques-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 2px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.mosque-item {
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: var(--bg-surface);
+    border: var(--glass-border);
+    border-left: 4px solid #06b6d4;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+}
+
+.mosque-item:hover {
+    background: var(--bg-surface-hover);
+}
+
+.mosque-item.is-visited {
+    border-left-color: #10b981;
+}
+
+.mosque-item.is-favorite {
+    border-left-color: var(--accent-gold);
+}
+
+.mosque-item.is-custom {
+    border-left-color: var(--accent-purple);
+}
+
+.mosque-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.mosque-item-name {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.mosque-item-dist {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-solid);
+    white-space: nowrap;
+}
+
+.mosque-item-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 3px;
+}
+
+.mosque-note-preview {
+    font-size: 11px;
+    color: var(--accent-gold);
+    margin-top: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mosque-item-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.mosque-mini-btn {
+    border: var(--glass-border);
+    background: var(--bg-glass);
+    color: var(--text-color);
+    border-radius: 9px;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mosque-mini-btn:hover {
+    background: var(--bg-surface-hover);
+}
+
+.mosque-mini-btn.active {
+    background: rgba(16, 185, 129, 0.25);
+    border-color: #10b981;
+}
+
+.mosque-mini-btn.active-fav {
+    background: rgba(251, 191, 36, 0.22);
+    border-color: var(--accent-gold);
+}
+
+/* ==================== ПАНЕЛЬ МАРШРУТИЗАЦИИ (4 ВИДА) ==================== */
+#routing-panel {
+    position: fixed;
+    bottom: calc(16px + var(--safe-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 440px;
+    z-index: 25;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.routing-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.routing-modes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.mode-btn {
+    padding: 8px 4px;
+    border-radius: 12px;
+    border: var(--glass-border);
+    background: var(--bg-surface);
+    color: var(--text-color);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: 0.15s;
+}
+
+.mode-btn.active {
+    background: var(--accent-grad);
+    color: #0f172a;
+    border-color: transparent;
+}
+
+#routing-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: var(--bg-surface);
+}
+
+.routing-details {
+    max-height: 92px;
+    overflow-y: auto;
+    font-size: 12px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.transit-chip {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(0, 217, 245, 0.18);
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 11px;
+    margin-right: 4px;
+}
+
+#routing-controls {
+    display: flex;
+    gap: 6px;
+}
+
+#routing-controls button {
+    padding: 10px 10px;
+    border: var(--glass-border);
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--bg-surface);
+    color: var(--text-color);
+    transition: 0.15s;
+}
+
+#routing-controls button#btn-route-from-me,
+#routing-controls button#btn-build-route {
+    flex: 1;
+}
+
+#routing-controls button#btn-build-route {
+    background: var(--accent-grad);
+    color: #0f172a;
+    border: none;
+}
+
+#routing-controls button:active {
+    transform: scale(0.96);
+}
+
+/* ==================== НИЖНЯЯ ПАНЕЛЬ ТРЕКЕРА ==================== */
+#bottom-controls {
+    position: fixed;
+    bottom: calc(18px + var(--safe-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 10px 18px;
+    border-radius: 60px;
+    border: var(--glass-border);
+    box-shadow: var(--shadow);
+    z-index: 20;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.ctrl-btn {
+    border-radius: 50%;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+}
+
+.ctrl-btn:active {
+    transform: scale(0.92);
+}
+
+#btn-start, #btn-pause, #btn-stop {
+    width: var(--btn-primary-size);
+    height: var(--btn-primary-size);
+    box-shadow: 0 0 20px rgba(0, 245, 160, 0.25);
+}
+
+.ctrl-btn.secondary-btn {
+    width: var(--btn-secondary-size);
+    height: var(--btn-secondary-size);
+    font-size: 18px;
+    background: var(--bg-surface);
+    color: var(--text-color);
+    border: var(--glass-border);
+}
+
+.neon-green { background: var(--accent-grad); color: #0f172a; }
+.yellow { background: #fbbf24; color: #1e293b; }
+.red { background: var(--danger); color: #fff; }
+
+/* SOS и Telegram */
+#sos-btn {
+    position: fixed;
+    bottom: calc(22px + var(--safe-bottom));
+    left: 16px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #dc2626;
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    font-size: 22px;
+    box-shadow: 0 4px 16px rgba(220, 38, 38, 0.5);
+    z-index: 22;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#telegram-share {
+    position: fixed;
+    bottom: calc(22px + var(--safe-bottom));
+    right: 16px;
+    z-index: 22;
+}
+
+#telegram-share button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 99px;
+    background: #0088cc;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+}
+
+/* ==================== БОКОВЫЕ МЕНЮ (МЕНЮ, НАСТРОЙКИ, СТАТИСТИКА) ==================== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: 390px;
+    height: 100dvh;
+    background: var(--bg-glass-strong);
+    backdrop-filter: blur(26px);
+    -webkit-backdrop-filter: blur(26px);
+    border-left: var(--glass-border);
+    z-index: 40;
+    transform: translateX(0);
+    transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar.hidden {
+    display: flex !important;
+    transform: translateX(105%);
+    pointer-events: none;
+}
+
+.sidebar-header {
+    padding: calc(18px + var(--safe-top)) 20px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: var(--glass-border);
+}
+
+.sidebar-header h2 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.back-btn, .close-btn, .mini-close-btn {
+    background: var(--bg-surface);
+    border: none;
+    color: var(--text-color);
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-menu {
+    padding: 16px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu-item {
+    background: var(--bg-surface);
+    border: var(--glass-border);
+    color: var(--text-color);
+    padding: 14px 16px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-item:hover {
+    background: var(--bg-surface-hover);
+}
+
+.menu-item:active {
+    transform: scale(0.98);
+}
+
+.red-text {
+    color: var(--danger) !important;
+}
+
+/* Контент вкладок настроек */
+.settings-content {
+    padding: 16px 20px 30px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.settings-content h3, .settings-content h4 {
+    margin-top: 4px;
+    font-size: 16px;
+}
+
+.settings-content input,
+.settings-content select,
+.settings-content textarea,
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: var(--glass-border);
+    background: var(--bg-surface);
+    color: var(--text-color);
+    font-size: 14px;
+    width: 100%;
+    outline: none;
+}
+
+.settings-content select option,
+.modal-content select option {
+    background: #1e293b;
+    color: #f8fafc;
+}
+
+body.light-theme .settings-content select option,
+body.light-theme .modal-content select option {
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.settings-content label,
+.form-row label {
+    font-weight: 600;
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.settings-content button.save-btn,
+.accent-btn,
+.primary-action-btn {
+    background: var(--accent-grad);
+    color: #0f172a;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 13px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.settings-content button.save-btn:active,
+.accent-btn:active,
+.primary-action-btn:active {
+    transform: scale(0.97);
+}
+
+/* ==================== СТАТИСТИКА И ИСТОРИЯ ==================== */
+#stats-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+}
+
+.stats-cards {
+    padding: 12px 16px 6px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.stats-cards .stat {
+    background: var(--bg-surface);
+    padding: 12px;
+    border-radius: 14px;
+    text-align: center;
+    border: var(--glass-border);
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.stats-cards .stat span {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-color);
+    display: block;
+    margin-bottom: 2px;
+}
+
+.mosques-stats-box {
+    margin: 6px 16px 8px;
+    padding: 12px;
+    border-radius: 14px;
+    background: rgba(0, 245, 160, 0.08);
+    border: 1px solid rgba(0, 245, 160, 0.25);
+    font-size: 12px;
+}
+
+.district-stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-top: 4px;
+    color: var(--text-muted);
+}
+
+.history-scroll {
+    padding: 8px 16px 24px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.history-item {
+    padding: 13px;
+    margin-bottom: 10px;
+    border-radius: 14px;
+    border: var(--glass-border);
+    border-left: 4px solid #00e6b8;
+    background: var(--bg-surface);
+}
+
+/* ==================== МОДАЛЬНЫЕ ОКНА ==================== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    padding: 22px;
+    max-width: 430px;
+    width: 100%;
+    max-height: 90dvh;
+    overflow-y: auto;
+}
+
+.mosque-card-modal {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.district-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(0, 217, 245, 0.18);
+    color: var(--text-color);
+}
+
+.modal-sub {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.modal-dist {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-solid);
+}
+
+.mosque-card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mosque-toggle-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.toggle-action-btn {
+    padding: 10px;
+    border-radius: 12px;
+    border: var(--glass-border);
+    background: var(--bg-surface);
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.toggle-action-btn.active-visited {
+    background: rgba(16, 185, 129, 0.25);
+    border-color: #10b981;
+}
+
+.toggle-action-btn.active-fav {
+    background: rgba(251, 191, 36, 0.24);
+    border-color: var(--accent-gold);
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.coords-picker-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: var(--bg-surface);
+    border: var(--glass-border);
+    font-size: 12px;
+}
+
+.pill-btn {
+    padding: 6px 12px;
+    border-radius: 99px;
+    border: none;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.accent-pill {
+    background: var(--accent-grad);
+    color: #0f172a;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.checkbox-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #00e6b8;
+}
+
+.modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.modal-actions button {
+    flex: 1;
+    min-width: 110px;
+    padding: 12px;
+    border-radius: 13px;
+    border: var(--glass-border);
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--bg-surface);
+    color: var(--text-color);
+}
+
+.modal-actions button.accent-btn {
+    border: none;
+    color: #0f172a;
+}
+
+#height-chart-container {
+    margin: 14px 0;
+    height: 130px;
+    background: var(--bg-surface);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* ==================== TOAST УВЕДОМЛЕНИЯ ==================== */
+.toast {
+    position: fixed;
+    bottom: calc(96px + var(--safe-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 22px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 60;
+    pointer-events: none;
+    text-align: center;
+    max-width: calc(100vw - 32px);
+    background: var(--bg-glass-strong);
+    backdrop-filter: blur(18px);
+    border: var(--glass-border);
+    box-shadow: var(--shadow);
+    transition: opacity 0.25s, transform 0.25s;
+}
+
+.toast.hidden {
+    display: block !important;
+    opacity: 0;
+    transform: translate(-50%, 16px);
+}
+
+/* ==================== АДАПТАЦИЯ ПОД ПК И ПЛАНШЕТЫ ==================== */
+@media (min-width: 900px) {
+    #top-hud {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: 560px;
+        max-width: calc(100vw - 160px);
+    }
+
+    /* Когда открыта панель мечетей на ПК — она становится левой колонкой */
+    .mosques-panel {
+        top: 14px;
+        bottom: 14px;
+        left: 14px;
+        right: auto;
+        width: 375px;
+        height: auto !important;
+        max-height: none;
+        border-radius: 22px;
+        border: var(--glass-border);
+        padding: 16px;
+        box-shadow: var(--shadow);
+    }
+
+    .mosques-panel.hidden {
+        transform: translateX(-115%);
+    }
+
+    .sheet-handle {
+        display: none;
+    }
+
+    body.mosques-open #top-hud {
+        left: calc(405px + (100vw - 475px) / 2);
+        max-width: calc(100vw - 490px);
+    }
+
+    body.mosques-open #bottom-controls,
+    body.mosques-open #routing-panel {
+        left: calc(405px + (100vw - 475px) / 2);
+    }
+
+    body.mosques-open #elevation-legend,
+    body.mosques-open #qibla-hud,
+    body.mosques-open #proximity-banner {
+        left: 405px;
+    }
+
+    #bottom-controls {
+        bottom: 24px;
+        gap: 16px;
+        padding: 12px 24px;
+    }
+
+    .sidebar {
+        border-radius: 24px 0 0 24px;
+    }
+}

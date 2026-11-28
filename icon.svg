@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#132a2e" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00f5a0" />
+      <stop offset="100%" stop-color="#00d9f5" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#accent)" stroke-width="10" opacity="0.25" />
+  
+  <path d="M256 122 C205 170 166 218 166 278 L346 278 C346 218 307 170 256 122 Z" fill="url(#accent)" />
+  <rect x="148" y="278" width="216" height="92" rx="14" fill="#1e293b" stroke="url(#accent)" stroke-width="8" />
+  <path d="M226 370 L226 318 A30 30 0 0 1 286 318 L286 370 Z" fill="url(#accent)" opacity="0.9" />
+  
+  <rect x="108" y="196" width="26" height="174" rx="8" fill="url(#accent)" opacity="0.85" />
+  <polygon points="121,162 106,198 136,198" fill="url(#accent)" />
+  <rect x="378" y="196" width="26" height="174" rx="8" fill="url(#accent)" opacity="0.85" />
+  <polygon points="391,162 376,198 406,198" fill="url(#accent)" />
+  
+  <path d="M266 78 A22 22 0 1 0 266 116 A17 17 0 1 1 266 78 Z" fill="#fbbf24" />
+</svg>
